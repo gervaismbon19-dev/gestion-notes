@@ -29,10 +29,6 @@ public class GestionNotes {
         System.out.print("Nom : ");
         String nom = clavier.nextLine();
 
-        System.out.print("Age : ");
-        int age = clavier.nextInt();
-        clavier.nextLine();
-
         System.out.print("Matricule : ");
         String matricule = clavier.nextLine();
 
@@ -120,14 +116,14 @@ public class GestionNotes {
 //        Affichage apres la saisie de toutes les imformations sur l'etudiant
 
 //        System.out.printf("Etudiant : %s %s (%d ans)\nMatricule : %s", prenom, nom, age, matricule);
-        System.out.println("\nEtudiant : " + prenom + " " + nom + " (" + age + " ans)\n" + "Matricule : " + matricule);
+        System.out.println("\nEtudiant : " + prenom + " " + nom + "\nMatricule : " + matricule);
 
         System.out.println("-----------------------------");
         System.out.printf("Algorithmique (coef %d)    : %.2f\n", COEFALGO, moyenneAglo);
         System.out.printf("Base de données (coef %d)  : %.2f\n", COEFBASED, moyenneBase);
         System.out.printf("Anglais (coef %d)          : %.2f\n", COEFANG, moyenneAng);
         System.out.println("-----------------------------");
-        System.out.printf("Moyenne générale       : %.2f\n / 20", moyenneGen);
+        System.out.printf("Moyenne générale       : %.2f / 20", moyenneGen);
         
     }
 }
