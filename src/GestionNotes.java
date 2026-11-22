@@ -5,10 +5,25 @@ public class GestionNotes {
     static final String[] MATIERES = {"Algorithmique", "Base de données", "Anglais"};
     static final int[] COEFS = {3, 2, 1};
 
+    static double POIDS1 = 0.4, POIDS2 = 0.6;
+
+    static double moyenneMatiere(double devoir, double examen){
+            double moyenne=0;
+            moyenne = POIDS1 * devoir + POIDS2 * examen;
+            return moyenne;
+    };
+
+    static double moyenneGenerale(double[] moyennesMatieres){
+        double moyennegenerale =0;
+        double sommemoyenne = 0, sommecoef =0;
+        for (int i = 0; i < moyennesMatieres.length; i++){
+            sommemoyenne+= moyennesMatieres[i] * COEFS[i];
+            sommecoef += COEFS[i];
+        };
+        moyennegenerale = (double) sommemoyenne / sommecoef;
+        return  moyennegenerale;
+    };
     public static void main(String[] args) {
-        //Declaration des constantes
-        final double POIDS1 = 0.4, POIDS2 = 0.6;
-        final int COEFALGO = 3, COEFBASED = 2, COEFANG = 1;
 
 //        Declaration des coefficients
         int sommeCoef;
@@ -27,7 +42,6 @@ public class GestionNotes {
 //        Etape 1: En-tete de l'etudiant
 
         System.out.println("==============================");
-//        System.out.print("==============================\n\t RELEVÉ DE NOTES - L2  \t\n==============================");
         System.out.println("     RELEVÉ DE NOTES - L2    ");
         System.out.println("==============================");
 
@@ -55,7 +69,7 @@ public class GestionNotes {
             System.out.printf("%s, note d'examen: ", MATIERES[m]);
             notes[n] = clavier.nextDouble();
 
-            moyennes[m] = POIDS1*notes[n-1] + POIDS2*notes[n];
+            moyennes[m] = moyenneMatiere(notes[n-1],notes[n]);
             n++;
         }
 
@@ -64,14 +78,9 @@ public class GestionNotes {
         }
 //        System.out.printf("Moyenne algo : %.2f", moyennes[0]);
 
-        double moyenneGenerale = 0, sommemoyenne = 0;
-        int sommecoef=0;
-
-        for(int m = 0; m < MATIERES.length; m++) {
-            sommemoyenne+= moyennes[m] * COEFS[m];
-            sommecoef += COEFS[m];
-        }
-        moyenneGenerale = (double) sommemoyenne / sommecoef;
+//        Appel de la fonction moyenne generale
+        double moyenneGenerale = 0;
+        moyenneGenerale = moyenneGenerale(moyennes);
 
         System.out.printf("La moyenne générale est : %.2f" ,moyenneGenerale);
 
