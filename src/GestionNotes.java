@@ -1,12 +1,13 @@
 import java.util.Scanner;
 
 public class GestionNotes {
-
+    // Declaration des constantes
     static final String[] MATIERES = {"Algorithmique", "Base de données", "Anglais"};
     static final int[] COEFS = {3, 2, 1};
-
     static double POIDS1 = 0.4, POIDS2 = 0.6;
+    static double NOTE_MIN = 0, NOTE_MAX = 20;
 
+    //Declaration des fonctions
     static double moyenneMatiere(double devoir, double examen){
             double moyenne=0;
             moyenne = POIDS1 * devoir + POIDS2 * examen;
@@ -23,10 +24,24 @@ public class GestionNotes {
         moyennegenerale = (double) sommemoyenne / sommecoef;
         return  moyennegenerale;
     };
+
+    static double lireNote(Scanner clavier, String question){
+        double notes;
+
+        do{
+            System.out.print(question);
+            notes = clavier.nextDouble();
+            if(notes < NOTE_MIN || notes > NOTE_MAX){
+                System.out.println("Une note est comprise entre 0 et 20");
+            }
+        }while (notes < NOTE_MIN || notes > NOTE_MAX);
+
+        return notes;
+    };
+
+
     public static void main(String[] args) {
 
-//        Declaration des coefficients
-        int sommeCoef;
 
         // Creation de la classe double moyenne
         double[] moyennes = new double[MATIERES.length];
@@ -39,6 +54,7 @@ public class GestionNotes {
 
         Scanner clavier = new Scanner(System.in);
 
+//        double note = lireNote(clavier,"Entrez une note : \t");
 //        Etape 1: En-tete de l'etudiant
 
         System.out.println("==============================");
@@ -63,14 +79,15 @@ public class GestionNotes {
         int n = 0;
         for(int m = 0; m < MATIERES.length; m++) {
 
-            System.out.printf("%s, note de devoir: ", MATIERES[m]);
-            notes[n] = clavier.nextDouble();
+            System.out.printf("%s, note de devoir\n", MATIERES[m]);
+            notes[n] = lireNote(clavier,"Quelle est votre note : \t");
             n++;
-            System.out.printf("%s, note d'examen: ", MATIERES[m]);
-            notes[n] = clavier.nextDouble();
+            System.out.printf("%s, note d'examen\n", MATIERES[m]);
+            notes[n] = lireNote(clavier,"Quelle est votre note : \t");
 
             moyennes[m] = moyenneMatiere(notes[n-1],notes[n]);
             n++;
+            System.out.print("\n");
         }
 
         for (int m=0; m< moyennes.length; m++){
