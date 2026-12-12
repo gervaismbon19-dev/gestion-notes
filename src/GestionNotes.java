@@ -6,6 +6,7 @@ public class GestionNotes {
     static final int[] COEFS = {3, 2, 1};
     static double POIDS1 = 0.4, POIDS2 = 0.6;
     static double NOTE_MIN = 0, NOTE_MAX = 20;
+    static double SEUIL_ADMIS = 10;
 
     //Declaration des fonctions
     static double moyenneMatiere(double devoir, double examen){
@@ -39,6 +40,27 @@ public class GestionNotes {
         return notes;
     };
 
+    //Calcul de la mention
+
+    static String mention (double moyenne){
+
+        if(moyenne < 10 ){
+            return "Ajourné";
+
+        } else if (moyenne >= 10 && moyenne < 12) {
+            return "Passable";
+
+        } else if (moyenne >= 12 && moyenne <14) {
+            return "Assez Bien";
+
+        } else if (moyenne >= 14 && moyenne < 16) {
+            return "Bien";
+
+        }else {
+            return "Tres Bien";
+        }
+
+    };
 
     public static void main(String[] args) {
 
@@ -80,26 +102,28 @@ public class GestionNotes {
         for(int m = 0; m < MATIERES.length; m++) {
 
             System.out.printf("%s, note de devoir\n", MATIERES[m]);
-            notes[n] = lireNote(clavier,"Quelle est votre note : \t");
+            notes[n] = lireNote(clavier,"Note : \t");
             n++;
             System.out.printf("%s, note d'examen\n", MATIERES[m]);
-            notes[n] = lireNote(clavier,"Quelle est votre note : \t");
+            notes[n] = lireNote(clavier,"Note : \t");
 
             moyennes[m] = moyenneMatiere(notes[n-1],notes[n]);
             n++;
             System.out.print("\n");
         }
 
+        // Rajout de la mention
         for (int m=0; m< moyennes.length; m++){
-            System.out.printf("La moyenne de %s est : %.2f\n",MATIERES[m], moyennes[m]);
+            System.out.printf("La moyenne de %s est : %.2f / 20\n",MATIERES[m], moyennes[m]);
         }
 //        System.out.printf("Moyenne algo : %.2f", moyennes[0]);
 
 //        Appel de la fonction moyenne generale
         double moyenneGenerale = 0;
         moyenneGenerale = moyenneGenerale(moyennes);
+        String mention = mention(moyenneGenerale);
 
-        System.out.printf("La moyenne générale est : %.2f" ,moyenneGenerale);
+        System.out.printf("La moyenne générale est : %.2f / 20, %s" ,moyenneGenerale, mention);
 
 //        Affichage apres la saisie de toutes les imformations sur l'etudiant
 
